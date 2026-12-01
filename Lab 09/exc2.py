@@ -4,28 +4,31 @@ import time
 
 driver = webdriver.Chrome()
 
-driver.get("https://demoqa.com/automation-practice-form")
+driver.get("https://the-internet.herokuapp.com/checkboxes")
 time.sleep(5)
 
-male = driver.find_element(By.ID, "gender-radio-1")
-female = driver.find_element(By.ID, "gender-radio-2")
-other = driver.find_element(By.ID, "gender-radio-3")
+checkbox = driver.find_elements(
+    By.CSS_SELECTOR, 'input[type="checkbox"]'
+)[0]
 
-driver.find_element(
-    By.CSS_SELECTOR, 'label[for="gender-radio-1"]'
-).click()
+initial_state = checkbox.is_selected()
+print("Initial Checkbox State:", initial_state)
 
-print("Male Selected:", male.is_selected())
-print("Female Selected:", female.is_selected())
-print("Other Selected:", other.is_selected())
+checkbox.click()
+time.sleep(4)
 
-driver.find_element(
-    By.CSS_SELECTOR, 'label[for="gender-radio-2"]'
-).click()
+after_first_click = checkbox.is_selected()
+print("After First Click:", after_first_click)
 
-print("After Selecting Female:")
-print("Male Selected:", male.is_selected())
-print("Female Selected:", female.is_selected())
-print("Other Selected:", other.is_selected())
+checkbox.click()
+time.sleep(4)
+
+final_state = checkbox.is_selected()
+print("After Second Click:", final_state)
+
+if initial_state == final_state:
+    print("Result: Checkbox returned to its original state.")
+else:
+    print("Result: Checkbox state did not return to original.")
 
 driver.quit()
